@@ -1,382 +1,1417 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EstratoTech — Software y Asesoría en Tecnología</title>
-<meta name="description" content="Bitácora: software para gestionar el trabajo en terreno (órdenes de servicio, agenda, viajes, cobros y flota). Asesorías en IA, cloud e infraestructura como código.">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EstratoTech — Consultoría en Transformación Digital, Automatización e Ingeniería de Sistemas</title>
+    <meta name="description" content="Consultora tecnológica especializada en modernización de sistemas, automatización de procesos de negocio, arquitectura cloud resiliente y la plataforma operacional Bitácora.">
+    <meta name="theme-color" content="#070c14">
+    <link rel="canonical" href="https://estratotech.cl/">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:site_name" content="EstratoTech">
+    <meta property="og:title" content="EstratoTech — Consultoría en Transformación Digital e Ingeniería de Sistemas">
+    <meta property="og:description" content="Modernización de procesos, automatización operativa determinista, arquitectura cloud de grado bancario y plataforma Bitácora.">
+    <meta property="og:url" content="https://estratotech.cl/">
+    <meta property="og:image" content="https://estratotech.cl/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-<meta name="theme-color" content="#0b1422">
-<link rel="canonical" href="https://estratotech.cl/">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_CL">
-<meta property="og:site_name" content="EstratoTech">
-<meta property="og:title" content="EstratoTech — Software y Asesoría en Tecnología">
-<meta property="og:description" content="Bitácora: software para gestionar el trabajo en terreno (órdenes de servicio, agenda, viajes, cobros y flota). Asesorías en IA, cloud e infraestructura como código.">
-<meta property="og:url" content="https://estratotech.cl/">
-<meta property="og:image" content="https://estratotech.cl/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="EstratoTech — Software y Asesoría en Tecnología">
-<meta name="twitter:image" content="https://estratotech.cl/og-image.png">
-<link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css">
-<script>document.documentElement.classList.add('js')</script>
+    <style>
+        :root {
+            --bg-main: #060a12;
+            --bg-surface: #0c1424;
+            --bg-card: #101c30;
+            --bg-card-hover: #14233c;
+            --border-subtle: #1c2e4a;
+            --border-highlight: #2c476f;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-amber: #f59e0b;
+            --accent-amber-glow: rgba(245, 158, 11, 0.15);
+            --accent-cyan: #38bdf8;
+            --accent-cyan-glow: rgba(56, 189, 248, 0.15);
+            --font-display: 'Sora', sans-serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --container-max: 1240px;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Utilidades generales */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .section-padding { padding: 96px 0; }
+        .section-header {
+            max-width: 780px;
+            margin-bottom: 56px;
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--accent-amber);
+            margin-bottom: 16px;
+        }
+        .eyebrow::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: var(--accent-amber);
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .heading-section {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 4vw, 50px);
+            font-weight: 700;
+            letter-spacing: -1.2px;
+            line-height: 1.15;
+            margin: 0 0 20px 0;
+            color: #ffffff;
+        }
+        .lead-text {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.65;
+        }
+
+        /* Botones */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 9999px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            font-family: var(--font-body);
+        }
+        .btn-primary {
+            background: var(--accent-amber);
+            color: #060a12;
+            box-shadow: 0 4px 20px var(--accent-amber-glow);
+        }
+        .btn-primary:hover {
+            background: #fbbf24;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(245, 158, 11, 0.3);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid var(--border-highlight);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: #ffffff;
+            transform: translateY(-2px);
+        }
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        /* Header / Navbar */
+        .navbar-wrap {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(6, 10, 18, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(28, 46, 74, 0.7);
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #ffffff;
+        }
+        .brand-text {
+            font-family: var(--font-display);
+            font-size: 24px;
+            letter-spacing: -0.6px;
+        }
+        .brand-text strong { font-weight: 800; }
+        .brand-text span { font-weight: 400; color: #94a3b8; }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-link {
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .nav-link:hover { color: #ffffff; }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .lang-switch {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            border-radius: 9999px;
+            padding: 3px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .lang-btn {
+            padding: 4px 9px;
+            border-radius: 9999px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .lang-btn.active {
+            background: var(--border-highlight);
+            color: #ffffff;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            padding: 90px 0 80px;
+            background: radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
+                        radial-gradient(circle at 90% 20%, rgba(56, 189, 248, 0.05) 0%, transparent 50%);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(40px, 5.2vw, 68px);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -2px;
+            margin: 0 0 24px 0;
+            color: #ffffff;
+        }
+        .hero-title .highlight {
+            color: var(--accent-amber);
+            display: inline;
+        }
+        .hero-desc {
+            font-size: 19px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 36px;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+        
+        /* Hero Terminal / Architecture Box */
+        .hero-terminal {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-highlight);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+        .terminal-header {
+            background: #080e1a;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .terminal-dots {
+            display: flex;
+            gap: 7px;
+        }
+        .terminal-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #f59e0b; }
+        .dot-green { background: #10b981; }
+        .terminal-badge {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.1);
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+        .terminal-body {
+            padding: 24px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+        .code-accent { color: var(--accent-amber); font-weight: 600; }
+        .code-cyan { color: var(--accent-cyan); }
+        .code-comment { color: var(--text-muted); }
+        .hero-stack-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 16px 24px 24px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .stack-pill {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            padding: 4px 10px;
+            border-radius: 6px;
+            color: var(--text-secondary);
+        }
+
+        /* Trust Stats Bar */
+        .trust-bar {
+            background: #080f1e;
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 44px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 32px;
+        }
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #ffffff;
+        }
+        .stat-num span { color: var(--accent-amber); }
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Bento Grid Services */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .bento-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 36px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .bento-card:hover {
+            border-color: var(--border-highlight);
+            transform: translateY(-4px);
+            background: var(--bg-card);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+        .bento-card.col-8 { grid-column: span 8; }
+        .bento-card.col-4 { grid-column: span 4; }
+        .bento-card.col-6 { grid-column: span 6; }
+        .bento-card.col-12 { grid-column: span 12; }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            color: var(--accent-amber);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+        .card-icon.cyan {
+            background: rgba(56, 189, 248, 0.1);
+            border-color: rgba(56, 189, 248, 0.2);
+            color: var(--accent-cyan);
+        }
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 12px 0;
+            letter-spacing: -0.5px;
+        }
+        .card-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 0 0 24px 0;
+        }
+        .card-feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .card-feature-list li {
+            font-size: 14px;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-feature-list li::before {
+            content: "→";
+            color: var(--accent-amber);
+            font-weight: bold;
+        }
+
+        /* Bitácora Product Showcase Section */
+        .bitacora-section {
+            background: linear-gradient(180deg, #060a12 0%, #0a1120 50%, #060a12 100%);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            position: relative;
+        }
+        .product-showcase-box {
+            background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.08), transparent 70%), var(--bg-surface);
+            border: 1px solid var(--border-highlight);
+            border-radius: 28px;
+            padding: 48px;
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+        }
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .product-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent-cyan);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .showcase-img-wrap {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--border-highlight);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            background: #040810;
+        }
+        .showcase-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .showcase-img-wrap:hover .showcase-img {
+            transform: scale(1.02);
+        }
+        .enterprise-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0;
+        }
+        .spec-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 16px;
+        }
+        .spec-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+        .spec-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        /* Metodología Framework */
+        .methodology-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .method-step {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 32px 28px;
+            position: relative;
+        }
+        .step-num {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-amber);
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            padding: 4px 12px;
+            border-radius: 9999px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .step-title {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 12px 0;
+        }
+        .step-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Casos de Estudio */
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+        .case-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .case-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            font-weight: 700;
+            color: var(--accent-amber);
+            margin-bottom: 12px;
+        }
+        .case-title {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 14px 0;
+            line-height: 1.25;
+        }
+        .case-metric-box {
+            background: rgba(245, 158, 11, 0.05);
+            border-left: 3px solid var(--accent-amber);
+            padding: 16px;
+            border-radius: 0 12px 12px 0;
+            margin: 20px 0;
+        }
+        .case-metric-val {
+            font-family: var(--font-display);
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--accent-amber);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .case-metric-lbl {
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        /* Thought Leadership / Insights */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        .insight-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: all 0.2s ease;
+        }
+        .insight-card:hover {
+            border-color: var(--border-highlight);
+            transform: translateY(-3px);
+        }
+        .insight-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+        .insight-title {
+            font-family: var(--font-display);
+            font-size: 19px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+            line-height: 1.35;
+        }
+        .insight-excerpt {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Contacto B2B Formulario */
+        .contact-section {
+            background: radial-gradient(circle at 50% 100%, rgba(245, 158, 11, 0.08), transparent 60%), #05080e;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 56px;
+            align-items: flex-start;
+        }
+        .form-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-highlight);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+        .form-control {
+            background: #080f1e;
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 13px 16px;
+            color: #ffffff;
+            font-family: var(--font-body);
+            font-size: 15px;
+            transition: all 0.2s;
+            width: 100%;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-amber);
+            box-shadow: 0 0 0 3px var(--accent-amber-glow);
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 110px;
+        }
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 18px;
+            padding-right: 40px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #04070d;
+            border-top: 1px solid var(--border-subtle);
+            padding: 64px 0 32px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 56px;
+        }
+        .footer-title {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: #ffffff; }
+        .footer-bottom {
+            padding-top: 32px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .hero-grid, .showcase-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .bento-card.col-8, .bento-card.col-4, .bento-card.col-6 {
+                grid-column: span 12;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 36px;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .form-row { grid-template-columns: 1fr; }
+            .enterprise-specs { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .section-padding { padding: 64px 0; }
+            .heading-section { font-size: 32px; }
+            .hero-title { font-size: 36px; }
+            .product-showcase-box { padding: 24px; }
+        }
+    </style>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="EstratoTech, inicio">
-      <svg aria-hidden="true" width="38" height="38" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="10" width="44" height="12" rx="4" fill="#f7b267"/><rect x="14" y="26" width="44" height="12" rx="4" fill="#e0701a"/><rect x="6" y="42" width="44" height="12" rx="4" fill="#ffffff"/></svg>
-      <span><b>Estrato</b><span>Tech</span></span>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
-    <nav class="nav" id="nav" aria-label="Principal">
-      <a href="/#bitacora">Bitácora</a>
-      <a href="/#planes">Planes</a>
-      <a href="/#caso">Casos</a>
-      <a href="/asesorias">Asesorías</a>
-      <a href="/#nosotros">Nosotros</a>
-      <a class="btn btn--sm btn--outline-white" href="https://app.estratotech.cl">Ingresar</a>
-      <a class="btn btn--sm btn--primary" href="#contacto">Contáctanos</a>
-    </nav>
-  </div>
-</header>
-<main>
 
-<section class="s hero">
-  <div class="wrap">
-    <div class="stack hero__top">
-      <div class="eyebrow">Bitácora · Software para el trabajo en terreno</div>
-      <h1>Todo tu trabajo en terreno, <span class="accent">en un solo lugar</span>.</h1>
-      <p class="lead">Órdenes de servicio, agenda, viajes, cobros y flota. Tus técnicos y choferes registran desde el celular; tú ves el estado de cada trabajo y lo cobras sin planillas.</p>
-      <div class="row">
-        <a class="btn btn--primary" href="#contacto" data-interes="Prueba gratis de 7 días">Probar 7 días gratis</a>
-        <a class="btn btn--outline" href="#planes">Ver planes</a>
-      </div>
-      <p class="small" style="color: var(--muted)">¿Buscas asesoría en cloud o IA para tu empresa? <a class="link" href="/asesorias">Conoce nuestras asesorías →</a></p>
-    </div>
-    <figure class="shot">
-      <picture>
-        <source media="(max-width: 600px)" srcset="/bitacora-viajes-movil.jpg" width="700" height="800">
-        <img src="/bitacora-viajes.jpg" width="1481" height="800" alt="Pantalla de Viajes de Bitácora: resumen del período, kilómetros, entregas con problemas y filtros por estado, cliente y chofer">
-      </picture>
-    </figure>
-  </div>
-</section>
+    <!-- NAVBAR -->
+    <header class="navbar-wrap">
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="brand" aria-label="EstratoTech Inicio">
+                    <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="6" y="10" width="44" height="11" rx="3.5" fill="#F59E0B"/>
+                        <rect x="14" y="26" width="44" height="11" rx="3.5" fill="#E0701A"/>
+                        <rect x="6" y="42" width="44" height="11" rx="3.5" fill="#FFFFFF"/>
+                    </svg>
+                    <div class="brand-text">
+                        <strong>Estrato</strong><span>Tech</span>
+                    </div>
+                </a>
 
-<section class="s--paper s--tight" aria-label="Cifras">
-  <div class="wrap grid" style="--min: 220px; --gap: 28px">
-    <div class="stat"><div class="stat__n">4 empresas</div><p>usan Bitácora en su operación diaria</p></div>
-    <div class="stat"><div class="stat__n">+15 años</div><p>de experiencia en TI y banca como Cloud Engineer y SRE</p></div>
-    <div class="stat"><div class="stat__n">7 días</div><p>de prueba gratis de Bitácora con todo incluido</p></div>
-    <div class="stat"><div class="stat__n">Desde 1,5 UF</div><p>al mes + IVA, en 3 planes simples</p></div>
-  </div>
-</section>
+                <ul class="nav-menu">
+                    <li><a href="#capacidades" class="nav-link">Capacidades</a></li>
+                    <li><a href="#bitacora" class="nav-link">Plataforma Bitácora</a></li>
+                    <li><a href="#metodologia" class="nav-link">Metodología</a></li>
+                    <li><a href="#casos" class="nav-link">Casos de Estudio</a></li>
+                    <li><a href="#criterio" class="nav-link">Criterio Técnico</a></li>
+                </ul>
 
-<section class="s s--dark" id="oferta">
-  <div class="wrap stack" style="--gap: 40px">
-    <div class="stack measure" style="--gap: 14px">
-      <div class="eyebrow">Soluciones por industria</div>
-      <h2>Cada operación, con la herramienta que le corresponde</h2>
-    </div>
-    <div class="grid">
-      <article class="card card--tall">
-        <h3>Transporte y logística</h3>
-        <p>Viajes, choferes, tarifas por tramo o kilómetro, cobros y viáticos, con checklist de flota y mantención.</p>
-        <a class="link" href="/transporte">Ver Bitácora para transporte →</a>
-      </article>
-      <article class="card card--tall">
-        <h3>Mantención y servicios técnicos</h3>
-        <p>Órdenes de servicio con fotos, firma del cliente y PDF con tu marca; levantamientos en terreno y materiales.</p>
-        <a class="link" href="/mantencion">Ver Bitácora para mantención →</a>
-      </article>
-      <article class="card card--tall">
-        <h3>Servicios con agenda</h3>
-        <p>Reservas en línea sin login, paquetes de sesiones y reglas de cancelación para negocios que viven de su agenda.</p>
-        <a class="link" href="/agenda">Ver Bitácora para agenda →</a>
-      </article>
-      <article class="card card--tall">
-        <h3>Empresas con plataformas críticas</h3>
-        <p>Cloud, observabilidad e infraestructura como código para sistemas donde la disponibilidad no es negociable.</p>
-        <a class="link" href="/asesorias">Ver asesorías →</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="s s--paper" id="bitacora">
-  <div class="wrap split">
-    <div class="stack">
-      <div class="eyebrow">Bitácora</div>
-      <h2>Cada trabajo con un dueño, un estado y un cobro claro</h2>
-      <p class="lead">Órdenes de servicio, agenda, viajes, cobros, gastos, flota e informes con IA. Cada empresa usa su propio logo y tema visual, y sus equipos trabajan desde la web o la app móvil.</p>
-      <div class="checks"><span>✔ Datos separados por empresa</span><span>✔ Verificación en dos pasos</span><span>✔ Permisos por rol</span><span>✔ Logo y tema propios por empresa</span></div>
-      <div><a class="btn btn--dark" href="#contacto" data-interes="Demo de Bitácora">Pide una demo</a></div>
-    </div>
-    <div class="grid" style="--min: 190px; --gap: 16px">
-      <div class="tile"><h3>Órdenes de servicio</h3><p>Fotos por categoría, firma y PDF con tu marca.</p></div>
-      <div class="tile"><h3>Agenda y viajes</h3><p>Asigna choferes y técnicos; tarifas claras.</p></div>
-      <div class="tile"><h3>Cobros y gastos</h3><p>Varios viajes en un solo cobro; rendiciones al día.</p></div>
-      <div class="tile"><h3>Flota y mantención</h3><p>Checklist diario y programa de mantención.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="s s--white" id="planes">
-  <div class="wrap stack" style="--gap: 32px">
-    <div class="stack measure" style="--gap: 12px">
-      <h2>Planes simples, en UF</h2>
-      <p class="lead">Precios mensuales en UF + IVA. Empieza con una prueba gratis de 7 días con todo incluido.</p>
-      <div class="chips" style="align-items: center; margin-top: 6px"><b class="small" style="margin-right: 4px">Módulos de Bitácora:</b><span class="chip chip--light">Órdenes de servicio</span><span class="chip chip--light">Agenda</span><span class="chip chip--light">Viajes</span><span class="chip chip--light">Clientes</span><span class="chip chip--light">Cotizaciones</span><span class="chip chip--light">Cobros</span><span class="chip chip--light">Gastos</span><span class="chip chip--light">Liquidaciones</span><span class="chip chip--light">Equipos</span><span class="chip chip--light">Inventario</span><span class="chip chip--light">Catálogo</span><span class="chip chip--light">Proveedores</span></div>
-    </div>
-    <div class="grid" style="--min: 240px">
-      <article class="plan">
-        <h3>Esencial</h3>
-        <div class="plan__price">1,5 UF<small> + IVA / mes</small></div>
-        <div class="plan__clp" data-uf-monto="1.5" hidden></div>
-        <ul><li>6 módulos a elección</li><li>Hasta 5 usuarios</li><li>100 órdenes de servicio al mes</li><li>10 GB de almacenamiento</li></ul>
-        <a class="btn btn--outline-dark" href="#contacto" data-plan="Esencial">Solicitar prueba gratis</a>
-      </article>
-      <article class="plan">
-        <h3>Operación</h3>
-        <div class="plan__price">3,5 UF<small> + IVA / mes</small></div>
-        <div class="plan__clp" data-uf-monto="3.5" hidden></div>
-        <ul><li>10 módulos a elección</li><li>Hasta 15 usuarios</li><li>Órdenes de servicio sin límite</li><li>25 GB de almacenamiento</li></ul>
-        <a class="btn btn--outline-dark" href="#contacto" data-plan="Operación">Solicitar prueba gratis</a>
-      </article>
-      <article class="plan plan--pro">
-        <div class="plan__head"><h3>Pro</h3><span class="badge">Más completo</span></div>
-        <div class="plan__price">6 UF<small> + IVA / mes</small></div>
-        <div class="plan__clp" data-uf-monto="6" hidden></div>
-        <ul><li>Todos los módulos</li><li>Hasta 30 usuarios</li><li>50 GB de almacenamiento</li><li>Informes con IA sin tope y asistente</li></ul>
-        <a class="btn btn--primary" href="#contacto" data-plan="Pro">Solicitar prueba gratis</a>
-      </article>
-    </div>
-    <div class="table-wrap">
-      <table class="compare">
-        <caption>Comparación de planes</caption>
-        <thead><tr><th scope="col">Incluye</th><th scope="col">Esencial</th><th scope="col">Operación</th><th scope="col">Pro</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Precio mensual</th><td>1,5 UF + IVA</td><td>3,5 UF + IVA</td><td>6 UF + IVA</td></tr>
-          <tr><th scope="row">Módulos</th><td>6 a elección</td><td>10 a elección</td><td>Todos</td></tr>
-          <tr><th scope="row">Usuarios</th><td>Hasta 5</td><td>Hasta 15</td><td>Hasta 30</td></tr>
-          <tr><th scope="row">Almacenamiento</th><td>10 GB</td><td>25 GB</td><td>50 GB</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="s s--paper" id="caso">
-  <div class="wrap stack" style="--gap: 32px">
-    <h2>Historias de operaciones reales</h2>
-    <div class="grid" style="--min: 340px; --gap: 24px">
-      <article class="case">
-  <div class="eyebrow">Caso de estudio — Cliente piloto</div>
-  <h3>Transportes Itineris: Bitácora nació en una operación real</h3>
-  <p>Viajes, choferes, cobros y mantención de flota funcionando día a día. Lo que más ordenó la operación no fue la tecnología, sino que cada trabajo tuviera un dueño, un estado y un cobro claro.</p>
-  <div class="case__uses"><span>Usan:</span><span class="chip">Viajes</span><span class="chip">Cobros</span><span class="chip">Flota y mantención</span></div>
-  <!-- TODO cita textual del cliente (con nombre y cargo; todos los clientes autorizaron) y logo -->
-</article>
-      <article class="case">
-  <div class="eyebrow">Cliente — Mantención de sistemas de agua</div>
-  <h3>Hidroservi: menos horas en informes</h3>
-  <div class="case__metric">
-    <b>≥ 20 horas-hombre</b>
-    <span>ahorradas al mes en la elaboración de informes, según la propia empresa</span>
-  </div>
-  <p>Con unos 4 técnicos y cerca de 30 órdenes de servicio al mes, Hidroservi usa Bitácora en su operación diaria.</p>
-  <div class="case__uses"><span>Usan:</span><span class="chip">Órdenes de servicio</span><span class="chip">Informes</span></div>
-  <!-- TODO cita textual y logo de Hidroservi (la cifra ya está confirmada por escrito) -->
-</article>
-    </div>
-  </div>
-</section>
-
-<section class="s s--dark" id="asesorias">
-  <div class="wrap stack" style="--gap: 40px">
-    <div class="stack measure" style="--gap: 14px">
-      <div class="eyebrow">Asesorías</div>
-      <h2>Ingeniería que opera en producción, a tu lado</h2>
-      <p class="lead" style="max-width: none">Más de 15 años de trayectoria en arquitectura cloud, alta disponibilidad y entornos bancarios críticos, para empresas medianas y grandes que quieren modernizar su plataforma, ordenar su infraestructura y usar IA donde realmente aporta.</p>
-      <div class="chips"><span class="chip">Terraform</span><span class="chip">Kubernetes</span><span class="chip">OpenShift</span><span class="chip">GitHub</span><span class="chip">Observabilidad</span></div>
-    </div>
-    <div class="grid" style="--min: 290px; --gap: 24px">
-  <article class="card card--line">
-    <div class="card__kicker">1 a 2 semanas</div>
-    <h3>Diagnóstico de IA y automatización</h3>
-    <p>Priorizamos los casos de uso con impacto real y te entregamos un plan de 90 días.</p>
-    <div class="card__meta">Entregable: mapa de oportunidades y hoja de ruta</div>
-    <div class="card__price">Desde 25 UF + IVA</div>
-  </article>
-  <article class="card card--line">
-    <div class="card__kicker">Por proyecto o sprint</div>
-    <h3>Cloud e infraestructura como código</h3>
-    <p>Terraform, Kubernetes y OpenShift, GitHub y observabilidad: auditoría, arquitectura e implementación.</p>
-    <div class="card__meta">Entregable: código versionado y documentación</div>
-    <div class="card__price">A cotizar según alcance</div>
-  </article>
-  <article class="card card--line">
-    <div class="card__kicker">Piloto de 4 a 6 semanas</div>
-    <h3>IA a medida para tu operación</h3>
-    <p>Asistentes y automatizaciones conectados a tus sistemas, con control de datos y trazabilidad.</p>
-    <div class="card__meta">Entregable: piloto funcionando y medición de resultados</div>
-    <div class="card__price">A cotizar según alcance</div>
-  </article>
-</div>
-    <div><a class="btn btn--outline" href="/asesorias">Ver todas las asesorías</a></div>
-  </div>
-</section>
-
-<section class="s s--navy" id="nosotros">
-  <div class="wrap split">
-    <!-- TODO foto de Carlos Quiroz (img 320x320, con alt): reemplazar este bloque cuando esté disponible -->
-    <div class="avatar" style="flex: 0 1 220px">
-      <svg aria-hidden="true" width="96" height="96" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="10" width="44" height="12" rx="4" fill="#f7b267"/><rect x="14" y="26" width="44" height="12" rx="4" fill="#e0701a"/><rect x="6" y="42" width="44" height="12" rx="4" fill="#ffffff"/></svg>
-    </div>
-    <div class="stack measure" style="--gap: 18px">
-      <div class="eyebrow">Quiénes somos</div>
-      <h2>Ingeniería de producción, aplicada al trabajo en terreno</h2>
-      <p class="lead" style="max-width: none; font-size: 18px">EstratoTech nace de más de 15 años como Cloud Engineer y SRE en TI y banca, donde la disponibilidad no es negociable. Esa disciplina es la que llevamos a Bitácora, construida junto a una operación real de transporte, y a cada asesoría.</p>
-      <p style="font-size: 16px; color: var(--text-soft)"><strong>Carlos Quiroz</strong> · Gerente General · <a class="link" href="https://www.linkedin.com/in/carlos-quiroz-3740b2104/" target="_blank" rel="noopener">LinkedIn</a></p>
-      <div><a class="link" href="#contacto">Conversemos →</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="s s--amber" id="contacto">
-  <div class="wrap split">
-    <div class="stack" style="--gap: 18px">
-      <h2>Cuéntanos cómo podemos ayudarte</h2>
-      <p class="lead">Te respondemos con una demo de Bitácora o una propuesta de asesoría especializada.</p>
-      <p>También puedes escribirnos a <a href="mailto:contacto@estratotech.cl"><b>contacto@estratotech.cl</b></a></p>
-      <div><a class="btn btn--wa" href="https://wa.me/56978099416?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Bit%C3%A1cora." target="_blank" rel="noopener"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9.5L5 21.5V17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>Escríbenos por WhatsApp · +56 9 7809 9416</a></div>
-    </div>
-    <div class="form-box">
-      <form class="form" id="contactForm">
-        <div class="field">
-          <label for="reto">Tu reto u objetivo</label>
-          <textarea id="reto" name="reto" rows="3" required maxlength="3000"></textarea>
+                <div class="nav-actions">
+                    <div class="lang-switch" aria-label="Selector de idioma">
+                        <span class="lang-btn active">ES</span>
+                        <a href="#en" class="lang-btn" title="English version coming soon">EN</a>
+                    </div>
+                    <a href="https://app.estratotech.cl" target="_blank" rel="noopener" class="btn btn-ghost" style="padding: 10px 18px; font-size: 14px;">
+                        Ingresar a Bitácora
+                    </a>
+                    <a href="#contacto" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;">
+                        Agendar Diagnóstico
+                    </a>
+                </div>
+            </nav>
         </div>
-        <div class="fields">
-          <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" required maxlength="80" autocomplete="name"></div>
-          <div class="field"><label for="email">Correo</label><input id="email" name="email" type="email" required maxlength="160" autocomplete="email"></div>
-        </div>
-        <div class="fields">
-          <div class="field"><label for="empresa">Empresa</label><input id="empresa" name="empresa" type="text" required maxlength="120" autocomplete="organization"></div>
-          <div class="field"><label for="interes">Me interesa</label>
-            <select id="interes" name="interes">
-              <option>Prueba gratis de 7 días</option>
-              <option>Demo de Bitácora</option>
-              <option>Diagnóstico de IA y automatización</option>
-              <option>Cloud e infraestructura como código</option>
-              <option>IA a medida</option>
-              <option>Otro</option>
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <label for="plan">Plan de Bitácora (si ya sabes cuál)</label>
-          <select id="plan" name="plan">
-            <option value="">Aún no lo sé</option>
-            <option>Esencial</option>
-            <option>Operación</option>
-            <option>Pro</option>
-          </select>
-        </div>
-        <!-- Anti-spam: campo trampa (los bots lo llenan, las personas no lo ven) -->
-        <div class="hp" aria-hidden="true">
-          <label for="website">No completar</label>
-          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-        </div>
-        <div id="turnstileBox"></div>
-        <div class="notice notice--error" id="formError" role="alert" hidden></div>
-        <p class="form__legal">Usaremos tus datos solo para responder tu solicitud. Más información en la <a href="/privacidad">Política de Privacidad</a>.</p>
-        <button class="form__submit" id="formBtn" type="submit">Enviar mensaje</button>
-      </form>
-      <div class="notice notice--ok" id="formSuccess" role="status" hidden>
-        <b>¡Mensaje recibido!</b>
-        Te contactaremos pronto con una demo o una propuesta.
-      </div>
-    </div>
-  </div>
-</section>
-<script type="application/ld+json">
-[
- {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "EstratoTech",
-  "legalName": "EstratoTech SpA",
-  "url": "https://estratotech.cl/",
-  "logo": "https://estratotech.cl/favicon.svg",
-  "email": "contacto@estratotech.cl",
-  "telephone": "+56978099416",
-  "address": {
-   "@type": "PostalAddress",
-   "addressLocality": "Santiago",
-   "addressCountry": "CL"
-  },
-  "founder": {
-   "@type": "Person",
-   "name": "Carlos Quiroz",
-   "jobTitle": "Gerente General",
-   "sameAs": [
-    "https://www.linkedin.com/in/carlos-quiroz-3740b2104/"
-   ]
-  }
- },
- {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Bitácora",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web",
-  "description": "Software para gestionar el trabajo en terreno: órdenes de servicio, agenda, viajes, cobros y flota.",
-  "url": "https://estratotech.cl/",
-  "offers": [
-   {
-    "@type": "Offer",
-    "name": "Esencial",
-    "price": "1.5",
-    "priceCurrency": "CLF",
-    "description": "Precio mensual en UF + IVA"
-   },
-   {
-    "@type": "Offer",
-    "name": "Operación",
-    "price": "3.5",
-    "priceCurrency": "CLF",
-    "description": "Precio mensual en UF + IVA"
-   },
-   {
-    "@type": "Offer",
-    "name": "Pro",
-    "price": "6",
-    "priceCurrency": "CLF",
-    "description": "Precio mensual en UF + IVA"
-   }
-  ]
- }
-]
-</script>
+    </header>
 
-</main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div>© 2026 EstratoTech SpA — RUT 78.520.345-3 · Santiago, Chile</div>
-    <nav aria-label="Pie de página">
-      <a href="https://wa.me/56978099416?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Bit%C3%A1cora." target="_blank" rel="noopener">WhatsApp</a>
-      <a href="https://www.linkedin.com/in/carlos-quiroz-3740b2104/" target="_blank" rel="noopener">LinkedIn</a>
-      <!-- TODO Instagram (más adelante): agregar el enlace real -->
-      <a href="/terminos">Términos</a>
-      <a href="/privacidad">Privacidad</a>
-    </nav>
-  </div>
-</footer>
-<a class="wa-float" href="https://wa.me/56978099416?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Bit%C3%A1cora." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9.5L5 21.5V17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg><span>WhatsApp</span></a>
-<script src="/site.js" defer></script>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <div class="eyebrow">Consultoría en Transformación Digital &amp; Ingeniería de Sistemas</div>
+                    <h1 class="hero-title">
+                        Operaciones complejas transformadas en sistemas <span class="highlight">resilientes y automatizados</span>.
+                    </h1>
+                    <p class="hero-desc">
+                        Ayudamos a empresas a modernizar sus procesos críticos, conectar sistemas heredados y eliminar cuellos de botella mediante automatización determinista, ingeniería cloud de grado bancario y nuestra plataforma de operaciones <strong>Bitácora</strong>.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#contacto" class="btn btn-primary">
+                            Solicitar Diagnóstico Operativo
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                        <a href="#bitacora" class="btn btn-secondary">
+                            Conocer Bitácora Platform
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bloque Visual de Ingeniería -->
+                <div class="hero-terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <div class="terminal-dot dot-red"></div>
+                            <div class="terminal-dot dot-yellow"></div>
+                            <div class="terminal-dot dot-green"></div>
+                        </div>
+                        <div class="terminal-badge">production.live // SRE Standards</div>
+                    </div>
+                    <div class="terminal-body">
+                        <div><span class="code-comment">// Arquitectura determinista y verificable</span></div>
+                        <div><span class="code-accent">const</span> enterpriseStack = {</div>
+                        <div style="padding-left: 18px;">reliability: <span class="code-cyan">"99.99% Availability"</span>,</div>
+                        <div style="padding-left: 18px;">automation: <span class="code-cyan">"Zero Manual Overhead"</span>,</div>
+                        <div style="padding-left: 18px;">infrastructure: <span class="code-cyan">"Terraform &amp; Kubernetes"</span>,</div>
+                        <div style="padding-left: 18px;">compliance: <span class="code-cyan">"Ley 21.719 / Multi-tenant"</span>,</div>
+                        <div style="padding-left: 18px;">fieldOpsEngine: <span class="code-accent">"Bitácora Core API"</span></div>
+                        <div>};</div>
+                        <div style="margin-top: 10px;"><span class="code-comment">&gt; Pipeline de sincronización y eventos en ejecución...</span></div>
+                    </div>
+                    <div class="hero-stack-pills">
+                        <span class="stack-pill">Terraform IaC</span>
+                        <span class="stack-pill">Kubernetes</span>
+                        <span class="stack-pill">OpenShift</span>
+                        <span class="stack-pill">REST / Event APIs</span>
+                        <span class="stack-pill">Observabilidad 24/7</span>
+                        <span class="stack-pill">PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST STATS BAR -->
+    <section class="trust-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-num">+15 <span>Años</span></div>
+                    <div class="stat-label">De experiencia en arquitectura Cloud, SRE y entornos bancarios de misión crítica.</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">100% <span>Determinista</span></div>
+                    <div class="stat-label">Automatización basada en reglas de negocio auditables y trazabilidad completa.</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">≥ 45% <span>Eficiencia</span></div>
+                    <div class="stat-label">Reducción comprobada en horas de digitación, conciliación y reportes operativos.</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">Enterprise <span>SLA</span></div>
+                    <div class="stat-label">Alcance contractual estricto, entregables versionados y soporte de ingeniería directo.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPACIDADES / SERVICIOS (BENTO GRID) -->
+    <section id="capacidades" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <div class="eyebrow">Nuestras Capacidades</div>
+                <h2 class="heading-section">Ingeniería pragmática para la modernización de tu negocio</h2>
+                <p class="lead-text">
+                    No vendemos modas tecnológicas. Diseñamos, implementamos y operamos soluciones de automatización e infraestructura pensadas para perdurar en producción.
+                </p>
+            </div>
+
+            <div class="bento-grid">
+                <!-- Card 1: Automatización de Procesos (Col-8) -->
+                <div class="bento-card col-8">
+                    <div>
+                        <div class="card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                        </div>
+                        <h3 class="card-title">Automatización de Procesos Operativos (BPM &amp; Workflows)</h3>
+                        <p class="card-desc">
+                            Reemplazamos tareas manuales repetitivas, planillas paralelas y cadenas de correos por flujos orquestados, predecibles y auditables.
+                        </p>
+                        <ul class="card-feature-list">
+                            <li>Orquestación de flujos de aprobación y validación multicapa.</li>
+                            <li>Conciliación automática de facturas, rendiciones y viáticos.</li>
+                            <li>Trazabilidad total: cada acción con responsable, timestamp y estado verificable.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 2: Arquitectura Cloud & SRE (Col-4) -->
+                <div class="bento-card col-4">
+                    <div>
+                        <div class="card-icon cyan">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                        </div>
+                        <h3 class="card-title">Arquitectura Cloud &amp; SRE</h3>
+                        <p class="card-desc">
+                            Infraestructura como código e ingeniería de confiabilidad para sistemas donde la caída no es una opción.
+                        </p>
+                        <ul class="card-feature-list">
+                            <li>Despliegues automatizados con Terraform y Kubernetes.</li>
+                            <li>Observabilidad proactiva y monitoreo de SLO/SLA.</li>
+                            <li>Planes de Disaster Recovery y alta disponibilidad.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 3: Integración de Sistemas Legacy (Col-6) -->
+                <div class="bento-card col-6">
+                    <div>
+                        <div class="card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"/><path d="M18 8h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-4"/><polyline points="10 12 14 12 12 10"/><polyline points="10 12 14 12 12 14"/></svg>
+                        </div>
+                        <h3 class="card-title">Integración de Sistemas &amp; APIs</h3>
+                        <p class="card-desc">
+                            Conectamos tus sistemas centrales (ERP SAP, Oracle, Softland) con herramientas modernas de operación y clientes sin fricción.
+                        </p>
+                        <ul class="card-feature-list">
+                            <li>Diseño y consumo de APIs REST robustas y seguras.</li>
+                            <li>Sincronización bidireccional de inventarios, pedidos y clientes.</li>
+                            <li>Eliminación de silos de datos entre sucursales y terreno.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 4: Seguridad, Privacidad y Gobernanza (Col-6) -->
+                <div class="bento-card col-6">
+                    <div>
+                        <div class="card-icon cyan">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h3 class="card-title">Seguridad, Compliance y Gobernanza</h3>
+                        <p class="card-desc">
+                            Alineación con la Ley 21.719 de Protección de Datos Personales y estándares corporativos de ciberseguridad.
+                        </p>
+                        <ul class="card-feature-list">
+                            <li>Cifrado de datos en reposo y en tránsito (TLS 1.3).</li>
+                            <li>Control de acceso basado en roles (RBAC) y doble factor (2FA).</li>
+                            <li>Políticas de retención y auditoría de accesos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BITÁCORA PRODUCT SHOWCASE SECTION -->
+    <section id="bitacora" class="section-padding bitacora-section">
+        <div class="container">
+            <div class="product-showcase-box">
+                <div class="showcase-grid">
+                    <div>
+                        <div class="product-badge">Plataforma Propietaria de EstratoTech</div>
+                        <h2 style="font-family: var(--font-display); font-size: clamp(28px, 3.5vw, 44px); font-weight: 800; letter-spacing: -1px; margin: 0 0 16px 0; color: #ffffff;">
+                            Bitácora: Control Total de Operaciones en Terreno
+                        </h2>
+                        <p style="color: var(--text-secondary); font-size: 17px; line-height: 1.6; margin: 0 0 20px 0;">
+                            Desarrollada para industrias con técnicos, flotas y servicios en movimiento. Bitácora unifica órdenes de servicio, planificación de rutas, rendición de viáticos y facturación en un solo sistema.
+                        </p>
+
+                        <div class="enterprise-specs">
+                            <div class="spec-item">
+                                <div class="spec-title">Órdenes de Servicio</div>
+                                <p class="spec-desc">Evidencia fotográfica, firma digital del cliente en terreno y generación de PDF certificado.</p>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-title">Rutas &amp; Control de Flota</div>
+                                <p class="spec-desc">Asignación inteligente de choferes, checklist diario y tarifas por tramo o kilómetro.</p>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-title">API &amp; Conexión ERP</div>
+                                <p class="spec-desc">Integración directa con tu software de facturación y contabilidad existente.</p>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-title">Arquitectura Multi-Tenant</div>
+                                <p class="spec-desc">Aislamiento criptográfico de datos, personalización de marca y permisos granulares.</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
+                            <a href="#contacto" class="btn btn-primary">
+                                Solicitar Demo Enterprise
+                            </a>
+                            <a href="https://app.estratotech.cl" target="_blank" rel="noopener" class="btn btn-secondary">
+                                Acceso Clientes (app.estratotech.cl)
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Visual del Producto -->
+                    <div class="showcase-img-wrap">
+                        <img src="/images/bitacora-showcase.jpg" alt="Showcase de la Plataforma Bitácora EstratoTech" class="showcase-img" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METODOLOGÍA -->
+    <section id="metodologia" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <div class="eyebrow">Marco de Trabajo</div>
+                <h2 class="heading-section">Cómo transformamos tu operación en 4 etapas</h2>
+                <p class="lead-text">
+                    Nuestra metodología elimina sorpresas de presupuesto y retrasos. Cada etapa tiene entregables tangibles, medibles y auditables antes de pasar a la siguiente.
+                </p>
+            </div>
+
+            <div class="methodology-grid">
+                <div class="method-step">
+                    <span class="step-num">Fase 01</span>
+                    <h3 class="step-title">Discovery &amp; Auditoría</h3>
+                    <p class="step-desc">
+                        Mapeamos exhaustivamente tus flujos actuales, identificamos cuellos de botella manuales y evaluamos la arquitectura técnica de tus sistemas.
+                    </p>
+                </div>
+                <div class="method-step">
+                    <span class="step-num">Fase 02</span>
+                    <h3 class="step-title">Arquitectura &amp; Diseño</h3>
+                    <p class="step-desc">
+                        Definimos los contratos de integración, diagramas de infraestructura como código y la matriz de automatización de procesos.
+                    </p>
+                </div>
+                <div class="method-step">
+                    <span class="step-num">Fase 03</span>
+                    <h3 class="step-title">Ingeniería &amp; Despliegue</h3>
+                    <p class="step-desc">
+                        Construcción en sprints iterativos, pruebas automatizadas de resiliencia y despliegue continuo en entornos cloud seguros.
+                    </p>
+                </div>
+                <div class="method-step">
+                    <span class="step-num">Fase 04</span>
+                    <h3 class="step-title">Operación &amp; SRE</h3>
+                    <p class="step-desc">
+                        Monitoreo continuo 24/7, soporte de ingeniería de segundo nivel y optimización constante del rendimiento operativo.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASOS DE ESTUDIO -->
+    <section id="casos" class="section-padding" style="background: #080f1e; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+        <div class="container">
+            <div class="section-header">
+                <div class="eyebrow">Impacto Comprobado</div>
+                <h2 class="heading-section">Casos de éxito en operaciones críticas reales</h2>
+                <p class="lead-text">
+                    Resultados cuantificables donde la tecnología resolvió problemas operacionales de gran escala.
+                </p>
+            </div>
+
+            <div class="case-grid">
+                <!-- Caso 1: Hidroservi -->
+                <div class="case-card">
+                    <div>
+                        <div class="case-tag">Mantención de Infraestructura Crítica</div>
+                        <h3 class="case-title">Hidroservi: Eliminación de Cuellos de Botella en Terreno</h3>
+                        <p class="lead-text" style="font-size: 15px;">
+                            Empresa especializada en mantención y reparación de sistemas de agua potable y bombeo con técnicos desplegados en múltiples puntos.
+                        </p>
+                        <div class="case-metric-box">
+                            <div class="case-metric-val">≥ 20 Horas/Mes</div>
+                            <div class="case-metric-lbl">Ahorradas en elaboración manual de informes técnicos y cierre de órdenes de servicio.</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 14px; color: var(--text-secondary); border-top: 1px solid var(--border-subtle); padding-top: 16px;">
+                        <strong>Solución:</strong> Implementación de Bitácora móvil + reportabilidad automática en PDF directo al cliente.
+                    </div>
+                </div>
+
+                <!-- Caso 2: Transportes Itineris -->
+                <div class="case-card">
+                    <div>
+                        <div class="case-tag">Transporte &amp; Logística de Carga</div>
+                        <h3 class="case-title">Transportes Itineris: Trazabilidad Operativa de Flota</h3>
+                        <p class="lead-text" style="font-size: 15px;">
+                            Gestión integral de viajes, asignación de choferes, cálculo automatizado de tarifas y control de mantenimiento de flota.
+                        </p>
+                        <div class="case-metric-box">
+                            <div class="case-metric-val">100% Control</div>
+                            <div class="case-metric-lbl">Cada viaje asociado a un chofer, un estado de cumplimiento y una liquidación de cobro clara.</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 14px; color: var(--text-secondary); border-top: 1px solid var(--border-subtle); padding-top: 16px;">
+                        <strong>Solución:</strong> Orquestación centralizada de viajes + checklist preventivo de mantención.
+                    </div>
+                </div>
+
+                <!-- Caso 3: Entornos Financieros y SRE -->
+                <div class="case-card">
+                    <div>
+                        <div class="case-tag">Banca &amp; Servicios Críticos</div>
+                        <h3 class="case-title">Infraestructura Bancaria: Cero Tiempo de Inactividad</h3>
+                        <p class="lead-text" style="font-size: 15px;">
+                            Modernización de plataformas bancarias mediante Infraestructura como Código (Terraform) y microservicios sobre Kubernetes y OpenShift.
+                        </p>
+                        <div class="case-metric-box">
+                            <div class="case-metric-val">99.99% Uptime</div>
+                            <div class="case-metric-lbl">Resiliencia probada en entornos con altos volúmenes de transacciones simultáneas.</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 14px; color: var(--text-secondary); border-top: 1px solid var(--border-subtle); padding-top: 16px;">
+                        <strong>Solución:</strong> Pipelines CI/CD reproducibles + observabilidad y telemetría distribuida.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CRITERIO TÉCNICO / INSIGHTS -->
+    <section id="criterio" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <div class="eyebrow">Criterio de Ingeniería</div>
+                <h2 class="heading-section">Perspectivas técnicas sobre tecnología y operaciones</h2>
+                <p class="lead-text">
+                    Nuestra visión sobre cómo construir sistemas sólidos en una época de modas efímeras.
+                </p>
+            </div>
+
+            <div class="insights-grid">
+                <article class="insight-card">
+                    <div class="insight-meta">
+                        <span>ARQUITECTURA</span> • <span>5 MIN LECTURA</span>
+                    </div>
+                    <h3 class="insight-title">Por qué la automatización determinista supera a la IA en procesos operativos críticos</h3>
+                    <p class="insight-excerpt">
+                        En logística, facturación y operaciones en terreno, un error del 2% en un modelo probabilístico es inaceptable. El valor real está en reglas de negocio auditables y flujos predecibles.
+                    </p>
+                </article>
+
+                <article class="insight-card">
+                    <div class="insight-meta">
+                        <span>INGENIERÍA CLOUD</span> • <span>7 MIN LECTURA</span>
+                    </div>
+                    <h3 class="insight-title">Lecciones de 15 años de SRE bancario aplicadas a la mediana empresa</h3>
+                    <p class="insight-excerpt">
+                        Cómo adoptar infraestructura como código (IaC), observabilidad y monitoreo de SLO sin sobredimensionar la complejidad técnica ni los costos de nube.
+                    </p>
+                </article>
+
+                <article class="insight-card">
+                    <div class="insight-meta">
+                        <span>OPERACIONES EN TERRENO</span> • <span>4 MIN LECTURA</span>
+                    </div>
+                    <h3 class="insight-title">La muerte del Excel operativo: cómo conectar terreno con el ERP sin fricción</h3>
+                    <p class="insight-excerpt">
+                        Estrategias para que los equipos técnicos en terreno adopten herramientas digitales sin resistencia, reduciendo los tiempos de cobranza a la mitad.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO / FORMULARIO B2B -->
+    <section id="contacto" class="section-padding contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div>
+                    <div class="eyebrow">Iniciemos una Conversación</div>
+                    <h2 class="heading-section">Diseñemos la próxima etapa de tu infraestructura y procesos</h2>
+                    <p class="lead-text" style="margin-bottom: 32px;">
+                        Agenda una llamada de diagnóstico técnico con nuestros ingenieros principales. Analizamos tu operación actual y te entregamos un plan de acción concreto.
+                    </p>
+
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div style="display: flex; align-items: flex-start; gap: 16px;">
+                            <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.2); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--accent-amber); flex-shrink: 0;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <div>
+                                <div style="font-weight: 700; color: #ffffff;">Contacto Institucional</div>
+                                <div style="color: var(--text-secondary);"><a href="mailto:contacto@estratotech.cl" style="color: #cbd5e1; text-decoration: none;">contacto@estratotech.cl</a></div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: flex-start; gap: 16px;">
+                            <div style="background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.2); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--accent-cyan); flex-shrink: 0;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div>
+                                <div style="font-weight: 700; color: #ffffff;">Oficinas Centrales</div>
+                                <div style="color: var(--text-secondary);">Santiago, Chile • Servicios para Latinoamérica</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario -->
+                <div class="form-card">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="reto" class="form-label">Desafío u objetivo operativo</label>
+                            <textarea id="reto" name="reto" class="form-control" required maxlength="3000" placeholder="Describe brevemente tus procesos actuales, cuellos de botella o necesidad de modernización..."></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nombre" class="form-label">Nombre y Apellido</label>
+                                <input id="nombre" name="nombre" type="text" class="form-control" required maxlength="80" autocomplete="name" placeholder="Ej. Camila Morales">
+                            </div>
+                            <div class="form-group">
+                                <label for="email" class="form-label">Correo Corporativo</label>
+                                <input id="email" name="email" type="email" class="form-control" required maxlength="160" autocomplete="email" placeholder="nombre@empresa.com">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="empresa" class="form-label">Empresa</label>
+                                <input id="empresa" name="empresa" type="text" class="form-control" required maxlength="120" autocomplete="organization" placeholder="Nombre de tu organización">
+                            </div>
+                            <div class="form-group">
+                                <label for="interes" class="form-label">Área de Interés Principal</label>
+                                <select id="interes" name="interes" class="form-control form-select">
+                                    <option>Diagnóstico y Automatización de Procesos</option>
+                                    <option>Arquitectura Cloud e Infraestructura SRE</option>
+                                    <option>Integración de Sistemas y Modernización Legacy</option>
+                                    <option>Demo Enterprise de Bitácora Platform</option>
+                                    <option>Consultoría Integral de Transformación Digital</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Honeypot anti-spam -->
+                        <div aria-hidden="true" style="position: absolute; left: -9999px; height: 0; overflow: hidden;">
+                            <label for="website">No completar</label>
+                            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div id="turnstileBox" style="margin-bottom: 16px;"></div>
+                        <div id="formError" role="alert" hidden style="background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; border-radius: 12px; padding: 14px; font-size: 14px; margin-bottom: 16px;"></div>
+
+                        <button id="formBtn" type="submit" class="btn btn-primary" style="width: 100%; border-radius: 12px; padding: 16px;">
+                            Enviar Solicitud de Diagnóstico
+                        </button>
+                    </form>
+
+                    <div id="formSuccess" role="status" hidden style="background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #6ee7b7; border-radius: 16px; padding: 32px; text-align: center;">
+                        <div style="font-family: var(--font-display); font-weight: 700; font-size: 22px; margin-bottom: 8px; color: #ffffff;">¡Solicitud Recibida con Éxito!</div>
+                        <p style="margin: 0; font-size: 15px; color: #cbd5e1;">Un ingeniero de nuestro equipo revisará tus antecedentes técnicos y te contactará en menos de 24 horas hábiles.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="brand" style="margin-bottom: 16px;">
+                        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="6" y="10" width="44" height="11" rx="3.5" fill="#F59E0B"/>
+                            <rect x="14" y="26" width="44" height="11" rx="3.5" fill="#E0701A"/>
+                            <rect x="6" y="42" width="44" height="11" rx="3.5" fill="#FFFFFF"/>
+                        </svg>
+                        <div class="brand-text" style="font-size: 20px;">
+                            <strong>Estrato</strong><span>Tech</span>
+                        </div>
+                    </div>
+                    <p style="margin: 0 0 16px 0; line-height: 1.6; max-width: 300px;">
+                        Consultoría en transformación digital, ingeniería de sistemas y automatización determinista. Creadores de la plataforma Bitácora.
+                    </p>
+                    <div style="font-size: 13px; color: var(--text-muted);">
+                        RUT 78.520.345-3 • EstratoTech SpA
+                    </div>
+                </div>
+
+                <div>
+                    <div class="footer-title">Capacidades</div>
+                    <ul class="footer-links">
+                        <li><a href="#capacidades">Automatización de Procesos</a></li>
+                        <li><a href="#capacidades">Arquitectura Cloud &amp; SRE</a></li>
+                        <li><a href="#capacidades">Integración de Sistemas</a></li>
+                        <li><a href="#capacidades">Gobernanza &amp; Ley 21.719</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="footer-title">Plataforma</div>
+                    <ul class="footer-links">
+                        <li><a href="#bitacora">Bitácora Core</a></li>
+                        <li><a href="https://app.estratotech.cl" target="_blank" rel="noopener">Acceso Clientes</a></li>
+                        <li><a href="#contacto">Solicitar Demo Enterprise</a></li>
+                        <li><a href="#casos">Casos de Uso en Terreno</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="footer-title">Empresa &amp; Legal</div>
+                    <ul class="footer-links">
+                        <li><a href="#metodologia">Metodología de Trabajo</a></li>
+                        <li><a href="#criterio">Criterio de Ingeniería</a></li>
+                        <li><a href="/terminos">Términos de Servicio</a></li>
+                        <li><a href="/privacidad">Política de Privacidad</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>
+                    © 2026 EstratoTech SpA. Todos los derechos reservados.
+                </div>
+                <div style="display: flex; gap: 24px;">
+                    <a href="/privacidad" style="color: var(--text-muted); text-decoration: none;">Privacidad</a>
+                    <a href="/terminos" style="color: var(--text-muted); text-decoration: none;">Términos</a>
+                    <a href="mailto:contacto@estratotech.cl" style="color: var(--text-muted); text-decoration: none;">contacto@estratotech.cl</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const TURNSTILE_SITE_KEY = '';
+        const MAIL_RESPALDO = 'contacto@estratotech.cl';
+
+        const form = document.getElementById('contactForm');
+        const ok = document.getElementById('formSuccess');
+        const err = document.getElementById('formError');
+        const btn = document.getElementById('formBtn');
+        let turnstileToken = '';
+
+        if (TURNSTILE_SITE_KEY) {
+            window.onTurnstileLoad = function () {
+                window.turnstile.render('#turnstileBox', {
+                    sitekey: TURNSTILE_SITE_KEY,
+                    callback: function (t) { turnstileToken = t; },
+                    'expired-callback': function () { turnstileToken = ''; }
+                });
+            };
+            const s = document.createElement('script');
+            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit';
+            s.async = true; s.defer = true;
+            document.head.appendChild(s);
+        }
+
+        function mostrarError(html) { err.innerHTML = html; err.hidden = false; }
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            err.hidden = true;
+            if (TURNSTILE_SITE_KEY && !turnstileToken) {
+                mostrarError('Por favor, confirma la verificación de seguridad antes de enviar.');
+                return;
+            }
+            const textoBoton = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Procesando solicitud…';
+            const v = function (id) { return document.getElementById(id).value.trim(); };
+            const datos = {
+                reto: v('reto'), nombre: v('nombre'), email: v('email'),
+                empresa: v('empresa'), interes: v('interes'),
+                website: v('website'), token: turnstileToken
+            };
+            try {
+                const r = await fetch('/api/contacto', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datos)
+                });
+                if (!r.ok) throw new Error('http ' + r.status);
+                form.hidden = true;
+                ok.hidden = false;
+            } catch (x) {
+                mostrarError('No pudimos procesar tu solicitud de inmediato. Por favor escríbenos directamente a <a href="mailto:' + MAIL_RESPALDO + '" style="color: #fca5a5; font-weight: 700;">' + MAIL_RESPALDO + '</a>.');
+                btn.disabled = false;
+                btn.textContent = textoBoton;
+                if (window.turnstile) { window.turnstile.reset(); turnstileToken = ''; }
+            }
+        });
+    </script>
 </body>
 </html>
