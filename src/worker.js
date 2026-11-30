@@ -177,6 +177,9 @@ export default {
       if (request.method === 'POST') return handleContacto(request, env, ctx);
       return json({ ok: false, error: 'metodo' }, 405);
     }
+    if (url.pathname === '/en' || url.pathname === '/en/') {
+      return env.ASSETS.fetch(new Request(new URL('/en.html', request.url), request));
+    }
     // Todo lo demás son archivos estáticos de /public
     return env.ASSETS.fetch(request);
   },
