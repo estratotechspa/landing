@@ -98,7 +98,9 @@ for (const file of readdirSync(join(SITE, 'pages')).sort()) {
   } else if (meta.path) {
     if (file === 'index.html' && existsSync(join(SITE, 'static', 'index.html'))) {
       if (!meta.noindex) urls.push('/');
+      if (existsSync(join(SITE, 'static', 'en', 'index.html'))) urls.push('/en');
       console.log('  index.html (conservado de static)');
+      console.log('  en/index.html (conservado de static)');
     } else {
       emit(meta, body);
     }
