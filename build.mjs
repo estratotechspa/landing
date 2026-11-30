@@ -96,7 +96,12 @@ for (const file of readdirSync(join(SITE, 'pages')).sort()) {
       emit(meta, body, extra);
     }
   } else if (meta.path) {
-    emit(meta, body);
+    if (file === 'index.html' && existsSync(join(SITE, 'static', 'index.html'))) {
+      if (!meta.noindex) urls.push('/');
+      console.log('  index.html (conservado de static)');
+    } else {
+      emit(meta, body);
+    }
   }
 }
 
