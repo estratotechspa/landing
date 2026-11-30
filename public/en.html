@@ -243,6 +243,8 @@
             gap: 12px;
             text-decoration: none;
             color: #ffffff;
+            margin-right: 40px;
+            flex-shrink: 0;
         }
         .brand-text {
             font-family: var(--font-display);
@@ -254,7 +256,7 @@
         .nav-menu {
             display: flex;
             align-items: center;
-            gap: 28px;
+            gap: 24px;
             list-style: none;
             margin: 0;
             padding: 0;
@@ -1020,7 +1022,14 @@
         }
 
         /* Responsive */
+        @media (max-width: 1200px) {
+            .nav-actions .btn-ghost { display: none; }
+            .nav-menu { gap: 16px; }
+            .brand { margin-right: 28px; }
+        }
         @media (max-width: 1024px) {
+            .nav-menu, .nav-actions .btn-ghost { display: none; }
+            .mobile-menu-toggle { display: inline-flex; }
             .hero-grid, .showcase-grid, .contact-grid {
                 grid-template-columns: 1fr;
                 gap: 44px;
