@@ -177,6 +177,7 @@
             cursor: pointer;
             border: none;
             font-family: var(--font-body);
+            white-space: nowrap;
         }
         .btn-primary {
             background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
@@ -235,20 +236,22 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 80px;
+            gap: 20px;
+            height: 78px;
         }
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 11px;
             text-decoration: none;
             color: #ffffff;
-            margin-right: 40px;
+            margin-right: 12px;
             flex-shrink: 0;
+            white-space: nowrap;
         }
         .brand-text {
             font-family: var(--font-display);
-            font-size: 22px;
+            font-size: 21px;
             letter-spacing: -0.6px;
         }
         .brand-text strong { font-weight: 800; }
@@ -260,19 +263,120 @@
             list-style: none;
             margin: 0;
             padding: 0;
+            flex-shrink: 0;
+        }
+        .nav-item {
+            position: relative;
         }
         .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
             color: var(--text-secondary);
             font-size: 14px;
             font-weight: 600;
             text-decoration: none;
             transition: color 0.2s ease;
+            white-space: nowrap;
+            background: none;
+            border: none;
+            padding: 8px 0;
+            cursor: pointer;
+            font-family: var(--font-body);
         }
-        .nav-link:hover { color: #ffffff; }
+        .nav-link:hover, .nav-item.open > .nav-link { color: #ffffff; }
+        .nav-chevron {
+            transition: transform 0.2s ease;
+            opacity: 0.75;
+        }
+        .nav-item:hover .nav-chevron, .nav-item.open .nav-chevron {
+            transform: rotate(180deg);
+            color: var(--accent-cyan);
+            opacity: 1;
+        }
+
+        /* Mega-Menu Dropdown */
+        .mega-menu {
+            position: absolute;
+            top: calc(100% + 14px);
+            left: -24px;
+            width: 600px;
+            background: rgba(9, 15, 29, 0.97);
+            backdrop-filter: blur(22px);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 120;
+        }
+        .mega-menu::before {
+            content: "";
+            position: absolute;
+            top: -16px;
+            left: 0;
+            right: 0;
+            height: 16px;
+        }
+        .nav-item:hover .mega-menu,
+        .nav-item:focus-within .mega-menu,
+        .nav-item.open .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .mega-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 20px;
+        }
+        .mega-col-title {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+        .mega-col-title.amber { color: var(--accent-amber); }
+        .mega-link {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: background 0.18s ease, border-color 0.18s ease;
+            border: 1px solid transparent;
+        }
+        .mega-link:hover {
+            background: rgba(56, 189, 248, 0.08);
+            border-color: rgba(56, 189, 248, 0.2);
+        }
+        .mega-link-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .mega-link-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 10px;
+            flex-shrink: 0;
         }
         .lang-switch {
             display: inline-flex;
@@ -282,6 +386,7 @@
             padding: 3px;
             font-size: 11px;
             font-weight: 700;
+            flex-shrink: 0;
         }
         .lang-btn {
             padding: 3px 8px;
@@ -299,40 +404,43 @@
         /* Mobile Hamburger & Drawer */
         .mobile-menu-toggle {
             display: none;
-            background: transparent;
-            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             color: #ffffff;
             padding: 8px 12px;
-            border-radius: 8px;
+            border-radius: 9999px;
             cursor: pointer;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             font-size: 13px;
             font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
         .mobile-drawer {
             display: none;
             position: fixed;
-            top: 80px;
+            top: 78px;
             left: 0;
             right: 0;
             bottom: 0;
             background: rgba(3, 7, 18, 0.98);
             backdrop-filter: blur(20px);
             z-index: 99;
-            padding: 32px 24px;
+            padding: 24px;
             flex-direction: column;
-            gap: 24px;
+            gap: 8px;
             border-top: 1px solid var(--border-subtle);
+            overflow-y: auto;
         }
         .mobile-drawer.open { display: flex; }
         .mobile-drawer a {
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 600;
             color: #cbd5e1;
             text-decoration: none;
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         /* Hero Section (Executive & Sleek) */
@@ -1022,11 +1130,126 @@
             gap: 16px;
         }
 
+        /* Soluciones Empaquetadas (Listas para Contratar) */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .solution-card {
+            background: linear-gradient(180deg, rgba(13, 21, 39, 0.9) 0%, rgba(9, 15, 29, 0.95) 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .solution-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), transparent);
+            opacity: 0.65;
+        }
+        .solution-card.amber-top::before {
+            background: linear-gradient(90deg, var(--accent-amber), transparent);
+        }
+        .solution-card.emerald-top::before {
+            background: linear-gradient(90deg, var(--accent-emerald), transparent);
+        }
+        .solution-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-glow);
+            box-shadow: 0 20px 44px -14px rgba(56, 189, 248, 0.2);
+        }
+        .solution-card.amber-top:hover {
+            border-color: var(--border-amber);
+            box-shadow: 0 20px 44px -14px rgba(245, 158, 11, 0.18);
+        }
+        .solution-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .solution-pill {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            color: var(--accent-cyan);
+        }
+        .solution-pill.amber {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.25);
+            color: var(--accent-amber);
+        }
+        .solution-pill.emerald {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.25);
+            color: var(--accent-emerald);
+        }
+        .solution-time {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .solution-title {
+            font-family: var(--font-display);
+            font-size: 21px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 12px 0;
+            line-height: 1.25;
+        }
+        .solution-desc {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            margin: 0 0 20px 0;
+            line-height: 1.6;
+        }
+        .solution-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            font-size: 13.5px;
+            color: #cbd5e1;
+        }
+        .solution-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .solution-list svg {
+            flex-shrink: 0;
+            margin-top: 3px;
+            color: var(--accent-cyan);
+        }
+        .solution-card.amber-top .solution-list svg { color: var(--accent-amber); }
+        .solution-card.emerald-top .solution-list svg { color: var(--accent-emerald); }
+
         /* RESPONSIVE DESIGN */
-        @media (max-width: 1200px) {
+        @media (max-width: 1180px) {
             .nav-actions .btn-ghost { display: none; }
-            .nav-menu { gap: 16px; }
-            .brand { margin-right: 28px; }
+            .nav-menu { gap: 18px; }
+            .brand { margin-right: 8px; }
         }
         @media (max-width: 1024px) {
             .nav-menu, .nav-actions .btn-ghost { display: none; }
@@ -1037,6 +1260,9 @@
             }
             .stats-grid {
                 grid-template-columns: repeat(2, 1fr);
+            }
+            .solutions-grid {
+                grid-template-columns: 1fr;
             }
             .methodology-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -1056,8 +1282,15 @@
             }
         }
         @media (max-width: 768px) {
-            .nav-menu, .nav-actions .btn-ghost { display: none; }
-            .mobile-menu-toggle { display: inline-flex; }
+            .container { padding: 0 18px; }
+            .navbar { height: 70px; gap: 10px; }
+            .mobile-drawer { top: 70px; }
+            .brand { margin-right: 0; gap: 9px; }
+            .brand svg { width: 28px; height: 28px; }
+            .brand-text { font-size: 19px; }
+            .nav-menu, .nav-actions .btn-ghost, .nav-actions .btn-primary { display: none; }
+            .mobile-menu-toggle { display: inline-flex; padding: 7px 12px; font-size: 13px; }
+            .nav-actions { gap: 8px; }
             .form-row { grid-template-columns: 1fr; }
             .enterprise-specs { grid-template-columns: 1fr; }
             .stats-grid { grid-template-columns: 1fr; }
@@ -1065,7 +1298,7 @@
             .footer-grid { grid-template-columns: 1fr; }
             .section-padding { padding: 68px 0; }
             .heading-section { font-size: 32px; }
-            .hero-title { font-size: 36px; }
+            .hero-title { font-size: 34px; letter-spacing: -1.2px; }
             .product-showcase-box { padding: 28px 20px; }
             .form-card { padding: 28px 20px; }
             .whatsapp-float span { display: none; }
@@ -1091,12 +1324,50 @@
                 </a>
 
                 <ul class="nav-menu">
-                    <li><a href="#capacidades" class="nav-link">Capacidades</a></li>
-                    <li><a href="#bitacora" class="nav-link">Plataforma Bitácora</a></li>
-                    <li><a href="#partners" class="nav-link">Alianzas &amp; Stack</a></li>
-                    <li><a href="#casos" class="nav-link">Casos de Éxito</a></li>
+                    <li class="nav-item" id="navSolutionsItem">
+                        <button type="button" class="nav-link" id="navSolutionsBtn" aria-expanded="false" aria-haspopup="true">
+                            Soluciones
+                            <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="mega-menu" role="menu">
+                            <div class="mega-grid">
+                                <div>
+                                    <div class="mega-col-title">Soluciones Empaquetadas</div>
+                                    <a href="#bitacora" class="mega-link" onclick="closeMegaMenu()">
+                                        <span class="mega-link-title">Bitácora Field OS</span>
+                                        <span class="mega-link-desc">Órdenes móviles offline, flotas y control de SLA en tiempo real.</span>
+                                    </a>
+                                    <a href="#soluciones" class="mega-link" onclick="closeMegaMenu()">
+                                        <span class="mega-link-title">Conciliación 3-Vías &amp; SII</span>
+                                        <span class="mega-link-desc">Cruce automático de cartolas bancarias vs cobros y DTE 33/34/61.</span>
+                                    </a>
+                                    <a href="#soluciones" class="mega-link" onclick="closeMegaMenu()">
+                                        <span class="mega-link-title">Cloud Foundation &amp; SRE</span>
+                                        <span class="mega-link-desc">Terraform IaC, Kubernetes, observabilidad 24/7 y Ley N° 21.719.</span>
+                                    </a>
+                                </div>
+                                <div>
+                                    <div class="mega-col-title amber">Ingeniería &amp; Ecosistema</div>
+                                    <a href="#capacidades" class="mega-link" onclick="closeMegaMenu()">
+                                        <span class="mega-link-title">Capacidades de Ingeniería</span>
+                                        <span class="mega-link-desc">BPM determinista, APIs ERP y seguridad corporativa.</span>
+                                    </a>
+                                    <a href="#partners" class="mega-link" onclick="closeMegaMenu()">
+                                        <span class="mega-link-title">Stack &amp; Alianzas Cloud</span>
+                                        <span class="mega-link-desc">GCP, AWS, Azure, Kubernetes, OpenShift y Cloudflare.</span>
+                                    </a>
+                                    <a href="https://app.estratotech.cl" target="_blank" rel="noopener" class="mega-link" onclick="closeMegaMenu()">
+                                        <span class="mega-link-title" style="color: var(--accent-cyan);">Portal Bitácora ↗</span>
+                                        <span class="mega-link-desc">Acceso directo a la consola productiva de clientes.</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="#bitacora" class="nav-link">Bitácora</a></li>
+                    <li><a href="#casos" class="nav-link">Casos</a></li>
                     <li><a href="#metodologia" class="nav-link">Metodología</a></li>
-                    <li><a href="#criterio" class="nav-link">Criterio Técnico</a></li>
+                    <li><a href="#criterio" class="nav-link">Criterio</a></li>
                 </ul>
 
                 <div class="nav-actions">
@@ -1104,14 +1375,14 @@
                         <span class="lang-btn active">ES</span>
                         <a href="/en" class="lang-btn">EN</a>
                     </div>
-                    <a href="https://app.estratotech.cl" target="_blank" rel="noopener" class="btn btn-ghost" style="padding: 9px 16px; font-size: 13px;">
-                        Ingresar a Bitácora
+                    <a href="https://app.estratotech.cl" target="_blank" rel="noopener" class="btn btn-ghost" style="padding: 9px 15px; font-size: 13px;">
+                        Bitácora App
                     </a>
-                    <a href="#contacto" class="btn btn-primary" style="padding: 10px 20px; font-size: 13px;">
+                    <a href="#contacto" class="btn btn-primary" style="padding: 9px 18px; font-size: 13px;">
                         Agendar Diagnóstico
                     </a>
                     <button class="mobile-menu-toggle" id="menuToggle" aria-label="Abrir Menú">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                         Menú
                     </button>
                 </div>
@@ -1121,6 +1392,7 @@
 
     <!-- MOBILE DRAWER -->
     <div class="mobile-drawer" id="mobileDrawer">
+        <a href="#soluciones" onclick="toggleDrawer()">Soluciones Empaquetadas</a>
         <a href="#capacidades" onclick="toggleDrawer()">Capacidades de Consultoría</a>
         <a href="#bitacora" onclick="toggleDrawer()">Plataforma Bitácora (Enterprise OS)</a>
         <a href="#partners" onclick="toggleDrawer()">Alianzas &amp; Ecosistema Cloud</a>
@@ -1352,6 +1624,84 @@
                             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Políticas de retención, desasociación y auditoría forense de accesos.</li>
                         </ul>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUCIONES EMPAQUETADAS (Ofertas claras listas para implementar) -->
+    <section id="soluciones" class="section-padding" style="background: #040813; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+        <div class="container">
+            <div class="section-header">
+                <div class="eyebrow">Soluciones Listas para Operar</div>
+                <h2 class="heading-section">Tres frentes concretos con alcance, plazo y retorno claros</h2>
+                <p class="lead-text">
+                    Ya sea que necesites digitalizar tu operación en terreno, automatizar la conciliación bancaria contra el SII o blindar tu nube productiva, puedes activar cada solución de forma independiente o integrada.
+                </p>
+            </div>
+
+            <div class="solutions-grid">
+                <!-- Solución 1 -->
+                <div class="solution-card">
+                    <div>
+                        <div class="solution-meta">
+                            <span class="solution-pill">Field Ops SaaS</span>
+                            <span class="solution-time">Despliegue: 2 semanas</span>
+                        </div>
+                        <h3 class="solution-title">Bitácora Field OS</h3>
+                        <p class="solution-desc">
+                            Control total de cuadrillas técnicas, despacho de vehículos y órdenes de servicio certificadas desde web y aplicación móvil.
+                        </p>
+                        <ul class="solution-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Operación 100% offline en faenas remotas.</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Firma digital, GPS y PDF automático por orden.</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Portal propio de trazabilidad para tus clientes.</li>
+                        </ul>
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <a href="#bitacora" class="btn btn-primary" style="padding: 11px 20px; font-size: 13.5px; flex: 1;">Ver Plataforma</a>
+                        <a href="https://app.estratotech.cl" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 11px 16px; font-size: 13.5px;">App ↗</a>
+                    </div>
+                </div>
+
+                <!-- Solución 2 -->
+                <div class="solution-card amber-top">
+                    <div>
+                        <div class="solution-meta">
+                            <span class="solution-pill amber">Finanzas &amp; SII</span>
+                            <span class="solution-time">Cruce en 1 clic</span>
+                        </div>
+                        <h3 class="solution-title">Conciliación Bancaria 3-Vías &amp; DTE</h3>
+                        <p class="solution-desc">
+                            Elimina el cuadre manual de fin de mes cruzando cartolas bancarias, cobros operacionales y facturas electrónicas emitidas ante el SII.
+                        </p>
+                        <ul class="solution-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Lectura de cartolas de banca chilena (CSV/TXT).</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Detección automática de RUTs, folios y DTE 33/34/61.</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Conciliación en lote con auditoría de pagos.</li>
+                        </ul>
+                    </div>
+                    <a href="#contacto" class="btn btn-amber" style="padding: 11px 20px; font-size: 13.5px; width: 100%;">Solicitar Demo Financiera →</a>
+                </div>
+
+                <!-- Solución 3 -->
+                <div class="solution-card emerald-top">
+                    <div>
+                        <div class="solution-meta">
+                            <span class="solution-pill emerald">Cloud &amp; SRE</span>
+                            <span class="solution-time">SLA 99.99%</span>
+                        </div>
+                        <h3 class="solution-title">Cloud Foundation &amp; Integración ERP</h3>
+                        <p class="solution-desc">
+                            Arquitectura cloud resiliente y conectores API para unir tus ERPs corporativos (SAP, Softland, Oracle) con operaciones modernas.
+                        </p>
+                        <ul class="solution-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Infraestructura reproducible con Terraform &amp; K8s.</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Observabilidad 24/7 y planes Disaster Recovery.</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Seguridad RBAC, TLS 1.3 y Ley N° 21.719.</li>
+                        </ul>
+                    </div>
+                    <a href="#contacto" class="btn btn-secondary" style="padding: 11px 20px; font-size: 13.5px; width: 100%;">Evaluar Arquitectura →</a>
                 </div>
             </div>
         </div>
@@ -1790,6 +2140,31 @@
         }
         if (menuToggle) {
             menuToggle.addEventListener('click', toggleDrawer);
+        }
+
+        // Mega-menu dropdown interactivo
+        const navSolutionsItem = document.getElementById('navSolutionsItem');
+        const navSolutionsBtn = document.getElementById('navSolutionsBtn');
+        function closeMegaMenu() {
+            if (!navSolutionsItem) return;
+            navSolutionsItem.classList.remove('open');
+            if (navSolutionsBtn) navSolutionsBtn.setAttribute('aria-expanded', 'false');
+        }
+        if (navSolutionsBtn && navSolutionsItem) {
+            navSolutionsBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const abierto = navSolutionsItem.classList.toggle('open');
+                navSolutionsBtn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+            });
+            document.addEventListener('click', function (e) {
+                if (!navSolutionsItem.contains(e.target)) closeMegaMenu();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeMegaMenu();
+                    if (mobileDrawer && mobileDrawer.classList.contains('open')) toggleDrawer();
+                }
+            });
         }
 
         // Formulario de Contacto B2B
