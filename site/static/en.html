@@ -296,12 +296,11 @@
             top: calc(100% + 14px);
             left: -24px;
             width: 620px;
-            background: rgba(7, 12, 24, 0.99);
-            backdrop-filter: blur(24px);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: #070c18;
+            border: 1px solid rgba(56, 189, 248, 0.28);
             border-radius: 18px;
             padding: 22px;
-            box-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+            box-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
             opacity: 0;
             visibility: hidden;
             transform: translateY(8px);
@@ -1288,7 +1287,7 @@
         .ai-visual-caption span.live-dot { display: inline-flex; align-items: center; gap: 7px; color: var(--accent-cyan); font-weight: 600; }
         .ai-visual-caption span.live-dot.emerald { color: var(--accent-emerald); }
         .ai-visual-caption span.live-dot.amber { color: var(--accent-amber); }
-        .ai-visual-caption span.live-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+        .ai-visual-caption span.live-dot::before { content: ""; width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
         .strata-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 26px; }
         .strata-item {
             display: flex;
